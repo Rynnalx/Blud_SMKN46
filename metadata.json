@@ -1,0 +1,6 @@
+{
+  "name": "BLUD SMKN 46 - Platform Pemesanan Produk Custom",
+  "description": "Platform e-commerce pemesanan produk custom karya siswa SMK Negeri 46 Jakarta melalui BLUD sekolah dengan alokasi transparan, verifikasi berjenjang, dan pelacakan pesanan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

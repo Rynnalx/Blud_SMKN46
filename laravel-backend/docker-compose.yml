@@ -1,0 +1,50 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blud-smkn46-backend
+    container_name: blud_smkn46_api
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./storage/app/private:/var/www/storage/app/private
+    environment:
+      APP_NAME: "BLUD SMKN 46"
+      APP_ENV: production
+      APP_DEBUG: false
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: blud_smkn46
+      DB_USERNAME: blud_user
+      DB_PASSWORD: blud_secure_password_2026
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: blud_smkn46_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blud_smkn46
+      POSTGRES_USER: blud_user
+      POSTGRES_PASSWORD: blud_secure_password_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blud_user -d blud_smkn46"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+    driver: local
